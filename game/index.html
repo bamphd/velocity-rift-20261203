@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELOCITY RIFT GP</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ff2e7e'/><path d='M3 11 L8 4 L13 11 Z' fill='%23ffffff'/></svg>">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0d18; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .touch-btn {
+    position: fixed; z-index: 5; width: 72px; height: 72px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.4); background: rgba(10,14,28,0.55);
+    color: #ffffff; font: bold 13px system-ui, sans-serif; touch-action: none;
+    display: none; align-items: center; justify-content: center; user-select: none;
+  }
+  @media (pointer: coarse) { .touch-btn { display: flex; } }
+  #btn-throttle { right: 18px; bottom: 150px; }
+  #btn-brake { right: 104px; bottom: 150px; }
+  #btn-drift { left: 18px; bottom: 170px; }
+  #btn-boost { left: 104px; bottom: 170px; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="VELOCITY RIFT GP: a pseudo-3D circuit racer. Draft rivals to charge Rift Boost, near-miss for combo, three laps at Rift Canyon Circuit."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<button class="touch-btn" id="btn-throttle" type="button">GAS</button>
+<button class="touch-btn" id="btn-brake" type="button">BRAKE</button>
+<button class="touch-btn" id="btn-drift" type="button">DRIFT</button>
+<button class="touch-btn" id="btn-boost" type="button">BOOST</button>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
