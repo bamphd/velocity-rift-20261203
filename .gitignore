@@ -1,0 +1,4 @@
+bench.sh
+CHECKPOINT.md
+out/
+*.log
