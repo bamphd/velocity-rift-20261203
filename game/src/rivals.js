@@ -67,7 +67,7 @@ export function updateRival(racer, leaderProgress, track, streams, tick) {
 
   // Rubber band: bounded and smooth, keyed on race progress, traits preserved.
   const gap = leaderProgress - racer.totalProgress;
-  const band = clamp(1 + gap * 0.000012, 0.92, 1.08);
+  const band = clamp(1 + gap * 0.000012, 0.92, 1.04);
   const topSpeed = baseTop * band;
 
   const curveAhead = track.curveAt(racer.z + ROAD.segmentLength * 8);

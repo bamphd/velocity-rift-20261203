@@ -37,14 +37,14 @@ export const PLAYER_CAR = {
   boostTopSpeedGain: 0.35,
   boostDurationTicks: 60 * 3,
   boostCooldownTicks: 60 * 2,
-  boostChargePerTick: 0.0035,
-  draftRange: 1400,
-  draftWindow: 0.55,
+  boostChargePerTick: 0.008,
+  draftRange: 1800,
+  draftWindow: 0.65,
 };
 
 export const COMBO = {
-  nearMissWindow: 0.72,
-  nearMissMinClosing: 1200,
+  nearMissWindow: 0.78,
+  nearMissMinClosing: 650,
   nearMissCooldownTicks: 90,
   decayDelayTicks: 60 * 2,
   decayRate: 0.35,

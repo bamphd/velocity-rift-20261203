@@ -50,6 +50,7 @@ export function createRace(seed, livery) {
     finishedCount: 0,
     playerPosition: RACE.racerCount,
     stallRespawnTicks: 0,
+    hitCooldowns: {},
   };
   updatePositions(state);
   return state;
@@ -211,7 +212,7 @@ function checkNearMiss(state) {
     if (dz > state.track.trackLength / 2) dz -= state.track.trackLength;
     const closing = p.speed - r.speed;
     const lateral = Math.abs(r.x - p.x);
-    if (Math.abs(dz) < 500 && lateral > 0.28 && lateral < COMBO.nearMissWindow && closing > COMBO.nearMissMinClosing && r.nearMissArmed) {
+    if (Math.abs(dz) < 650 && lateral > 0.25 && lateral < COMBO.nearMissWindow && closing > COMBO.nearMissMinClosing && r.nearMissArmed) {
       r.nearMissArmed = false;
       p.nearMissCooldown = COMBO.nearMissCooldownTicks;
       state.combo += 1;
@@ -251,17 +252,24 @@ function resolveCollisions(state) {
         const hitSpeed = slower + (faster - slower) * 0.35;
         a.speed = hitSpeed;
         b.speed = hitSpeed;
+        // One contact = one crash: pair cooldown stops an overlap from
+        // re-firing crash/combo-reset/trauma every tick while cars touch.
+        const pairKey = i * 16 + j;
+        const lastHit = state.hitCooldowns[pairKey] ?? -1000;
         if (a.isPlayer || b.isPlayer) {
-          state.trauma = Math.min(1, state.trauma + 0.5);
-          if (state.shieldLeft > 0 && state.player.lap >= 1) {
-            state.shieldLeft -= 1;
-            state.events.push({ type: 'shieldSave' });
-          } else {
-            state.combo = 0;
-            state.comboMultiplier = 1;
-            state.events.push({ type: 'crash' });
+          if (state.raceTick - lastHit >= 30) {
+            state.hitCooldowns[pairKey] = state.raceTick;
+            state.trauma = Math.min(1, state.trauma + 0.5);
+            if (state.shieldLeft > 0 && state.player.lap >= 1) {
+              state.shieldLeft -= 1;
+              state.events.push({ type: 'shieldSave' });
+            } else {
+              state.combo = 0;
+              state.comboMultiplier = 1;
+              state.events.push({ type: 'crash' });
+            }
+            state.events.push({ type: 'scrape', x: state.player.x });
           }
-          state.events.push({ type: 'scrape', x: state.player.x });
         }
       }
     }
